@@ -34,13 +34,7 @@ android {
         }
     }
 
-    applicationVariants.all { variant ->
-        variant.outputs.all {
-            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
-            output.outputFileName = "Mexigo.apk"
-            true
-        }
-    }
+    
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
