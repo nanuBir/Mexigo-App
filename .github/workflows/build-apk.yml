@@ -3,16 +3,15 @@ name: Build Mexigo APK
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main, master]
 
   pull_request:
-    branches:
-      - main
-      - master
+    branches: [main, master]
 
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -31,26 +30,26 @@ jobs:
           cache: gradle
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
-      - name: Verify Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          sdkmanager --version
-
-      - name: Grant execute permission
+      - name: Grant execute permission for Gradle
         working-directory: android
         run: chmod +x gradlew
 
-      - name: Build Debug APK
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Mexigo Debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload Mexigo APK
         uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: Mexigo-Debug-APK
+          name: Mexigo-APK
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
