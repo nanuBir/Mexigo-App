@@ -38,6 +38,7 @@ android {
         variant.outputs.all {
             val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
             output.outputFileName = "Mexigo.apk"
+            true
         }
     }
 
