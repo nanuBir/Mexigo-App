@@ -1,0 +1,7 @@
+# Build outputs and dependencies
+*.apk
+.gradle/
+build/
+app/build/
+.idea/
+.DS_Store

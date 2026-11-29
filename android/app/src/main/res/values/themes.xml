@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Mexigo" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color #00C853 -->
+        <item name="colorPrimary">@color/mexigo_green</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">@color/mexigo_green_container</item>
+    </style>
+</resources>
