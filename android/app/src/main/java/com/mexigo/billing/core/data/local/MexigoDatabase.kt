@@ -8,6 +8,7 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.mexigo.billing.core.data.local.dao.*
 import com.mexigo.billing.core.data.local.entity.*
+import com.mexigo.billing.core.data.local.entity.Unit
 
 @DatabaseView(
     viewName = "v_party_outstanding",
